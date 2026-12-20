@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المحقق الصغير | كنز مدينة الأعداد</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="لعبة تعليمية عربية للقيمة المنزلية للأعداد ضمن ١٠٠: خمسة أدلة تفتح صندوق الكنز.">
+<meta name="theme-color" content="#2b2f6b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+<!-- ملاحظة للمعلم فقط (لا تظهر للطلاب): الهدف التعليمي: «أن يحدد الطالب القيمة المنزلية للرقم المحدد في كل عدد من أربعة أعداد مكوّنة من رقمين بشكل صحيح.» -->
+
+
+<div id="app" class="intro" data-screen="start">
+ <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+ <div id="veil"></div>
+
+ <div id="topbar">
+  <button class="ib txt" id="b-fin" data-a="finish" hidden>إنهاء النشاط</button>
+  <button class="ib" id="b-snd" data-a="snd" aria-pressed="false" aria-label="تشغيل الصوت (الصوت مكتوم الآن)" title="الصوت"><svg id="i-snd" viewBox="0 0 24 24"></svg></button>
+  <button class="ib" id="b-fs" data-a="fs" aria-label="ملء الشاشة" title="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button class="ib" data-a="restart" aria-label="إعادة البدء" title="إعادة البدء"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></button>
+ </div>
+
+ <section class="screen" id="s-start" aria-labelledby="ttl">
+  <div class="wrap"><div class="card">
+   <div class="start-grid">
+    <div id="start-chest"></div>
+    <div class="txt">
+     <h1 id="ttl">المحقق الصغير<small>كنز مدينة الأعداد</small></h1>
+     <p class="lead">خمسة أدلة تفتح الكنز. هل نكتشفها معًا؟</p>
+     <div class="row">
+      <button class="btn pri big" data-a="start" id="b-start">ابدأ المغامرة</button>
+      <button class="btn" data-a="how">كيف نلعب؟</button>
+     </div>
+    </div>
+   </div>
+   <div id="start-map" style="width:100%;display:flex;justify-content:center"></div>
+  </div></div>
+ </section>
+
+ <section class="screen g" id="s-game" hidden aria-label="مرحلة اللعب"><div class="wrap" id="g"></div></section>
+
+ <section class="screen g" id="s-end" hidden aria-label="فتح الكنز"><div class="wrap">
+  <div class="card" id="end-card">
+   <div class="end-grid">
+    <div id="end-chest"></div>
+    <div class="txt">
+     <p class="secret reveal" id="secret">اكتشفنا السر! موقع الرقم يحدّد قيمته</p>
+     <p class="q reveal">أي إجابة صحّحناها؟ وكيف عرفنا القيمة؟</p>
+     <div class="row reveal">
+      <button class="btn" data-a="review">راجعوا الأدلة</button>
+      <button class="btn pri" data-a="again">العب من جديد</button>
+     </div>
+    </div>
+   </div>
+  </div></div>
+ </section>
+
+ <section class="screen g" id="s-early" hidden aria-label="ختام النشاط"><div class="wrap">
+  <div class="card">
+   <div class="end-grid">
+    <div id="early-chest"></div>
+    <div class="txt">
+     <p class="secret" id="early-count"></p>
+     <p class="q" id="early-secret">موقع الرقم يحدد قيمته</p>
+     <ul class="rv" id="early-rv"></ul>
+     <div class="row"><button class="btn pri" data-a="again" id="early-again">العب من جديد</button></div>
+    </div>
+   </div>
+  </div></div>
+ </section>
+
+ <svg id="hero" class="off" viewBox="0 0 260 340" aria-hidden="true">
+  <ellipse cx="115" cy="326" rx="72" ry="10" fill="rgba(20,33,61,.28)"/>
+  <g class="body">
+   <rect x="92" y="244" width="22" height="70" rx="9" fill="#2d3a5c"/>
+   <rect x="120" y="244" width="22" height="70" rx="9" fill="#2d3a5c"/>
+   <ellipse cx="100" cy="316" rx="20" ry="10" fill="#5a3816"/>
+   <ellipse cx="136" cy="316" rx="20" ry="10" fill="#5a3816"/>
+   <path d="M66 150Q112 128 158 150L170 252Q114 270 58 252Z" fill="#c9893a" stroke="#7a4e24" stroke-width="4"/>
+   <path d="M114 150V258" stroke="#9c6a28" stroke-width="3"/>
+   <path d="M62 214Q114 228 166 214" stroke="#7a4e24" stroke-width="10" fill="none"/>
+   <circle cx="124" cy="182" r="4" fill="#7a4e24"/><circle cx="124" cy="200" r="4" fill="#7a4e24"/>
+   <path d="M150 156L76 226" stroke="#5a3816" stroke-width="8" fill="none"/>
+   <rect x="38" y="214" width="62" height="50" rx="9" fill="#8a5a2b" stroke="#3b2410" stroke-width="4"/>
+   <path d="M38 226h62" stroke="#3b2410" stroke-width="3"/>
+   <circle cx="69" cy="236" r="6" fill="#f2b632" stroke="#3b2410" stroke-width="2"/>
+   <path d="M70 160Q52 190 60 212" stroke="#c9893a" stroke-width="24" fill="none" stroke-linecap="round"/>
+   <circle cx="60" cy="214" r="10" fill="#c68b5a"/>
+   <path d="M82 142Q114 162 146 142L142 160Q114 178 86 160Z" fill="#1fb5ad" stroke="#0b6f6a" stroke-width="3"/>
+  </g>
+  <g class="arm">
+   <path d="M150 162L174 198" stroke="#c9893a" stroke-width="24" stroke-linecap="round"/>
+   <path d="M180 196L196 174" stroke="#6b4a1f" stroke-width="9" stroke-linecap="round"/>
+   <circle cx="214" cy="150" r="30" fill="rgba(190,230,255,.55)" stroke="#d9a21b" stroke-width="8"/>
+   <path d="M196 140a20 20 0 0 1 12-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <circle cx="176" cy="200" r="11" fill="#c68b5a"/>
+  </g>
+  <g class="head">
+   <circle cx="68" cy="94" r="8" fill="#c68b5a"/><circle cx="156" cy="94" r="8" fill="#c68b5a"/>
+   <circle cx="112" cy="90" r="44" fill="#c68b5a" stroke="#8a5a3a" stroke-width="3"/>
+   <ellipse cx="96" cy="92" rx="9" ry="11" fill="#fff"/><circle cx="98" cy="94" r="5.5" fill="#14213d"/><circle cx="100" cy="91" r="2" fill="#fff"/>
+   <ellipse cx="128" cy="92" rx="9" ry="11" fill="#fff"/><circle cx="130" cy="94" r="5.5" fill="#14213d"/><circle cx="132" cy="91" r="2" fill="#fff"/>
+   <path d="M86 78Q96 72 106 77M118 77Q128 72 138 78" stroke="#2a1a0c" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <circle cx="82" cy="110" r="7" fill="rgba(230,100,90,.35)"/><circle cx="142" cy="110" r="7" fill="rgba(230,100,90,.35)"/>
+   <path d="M112 98q-4 8 2 9" stroke="#8a5a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <path class="m1" d="M98 114Q112 124 126 114" stroke="#5a1f1f" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <path class="m2" d="M96 110Q112 136 128 110Z" fill="#7a1f2b" stroke="#5a1f1f" stroke-width="3"/>
+   <path d="M66 80Q70 30 112 28Q154 30 158 80Q112 66 66 80Z" fill="#3a4a6b" stroke="#222f4a" stroke-width="3"/>
+   <path d="M112 74Q150 66 176 84Q140 92 112 82Z" fill="#2a375a" stroke="#222f4a" stroke-width="3"/>
+   <circle cx="112" cy="30" r="5" fill="#f2b632"/>
+  </g>
+  <g class="bub"><circle cx="196" cy="40" r="24" fill="#fff" stroke="#14213d" stroke-width="3"/><text x="196" y="52" text-anchor="middle" font-size="34" font-weight="700" fill="#14213d" font-family="Tahoma,Arial">؟</text><circle cx="166" cy="70" r="6" fill="#fff" stroke="#14213d" stroke-width="2"/><circle cx="154" cy="84" r="3.5" fill="#fff" stroke="#14213d" stroke-width="2"/></g>
+ </svg>
+
+ <div id="live" class="sr" aria-live="polite"></div>
+</div>
+
+<dialog id="d-how" aria-labelledby="dh-t">
+ <h2 id="dh-t">كيف نلعب؟</h2>
+ <div class="st"><b>١</b><span>تعرض العدسة عددًا. اكتبوا إجابتكم على السبورة ثم ارفعوها معًا.</span></div>
+ <div class="st"><b>٢</b><span>يُظهر المعلم الاختيارين، ويختار تلميذ إجابته ويشرح: كيف عرفت؟</span></div>
+ <div class="st"><b>٣</b><span>إذا أخطأنا نبحث عن منزلة الرقم في لوحة العشرات والآحاد ونحاول مجددًا.</span></div>
+ <div class="st"><b>٤</b><span>كل إجابة صحيحة تضيء فتحة. خمس فتحات تفتح الكنز.</span></div>
+ <div class="row"><button class="btn pri" data-a="close">أغلق</button></div>
+</dialog>
+<dialog id="d-rst" aria-labelledby="dr-t">
+ <h2 id="dr-t">إعادة البدء</h2>
+ <p>هل تريد إعادة اللعبة من البداية؟ ستنطفئ كل الفتحات.</p>
+ <div class="row"><button class="btn pri" data-a="restartYes">نعم، ابدأ من جديد</button><button class="btn" data-a="close">لا، أكمل</button></div>
+</dialog>
+<dialog id="d-fin" aria-labelledby="df-t">
+ <h2 id="df-t">إنهاء النشاط</h2>
+ <p>هل نكتفي بالأدلة التي جمعناها؟</p>
+ <div class="row"><button class="btn pri" data-a="finishYes">نعم، نكتفي</button><button class="btn" data-a="close">لا، نكمل</button></div>
+</dialog>
+<dialog id="d-rev" aria-labelledby="dv-t">
+ <h2 id="dv-t">مراجعة الأدلة الخمسة</h2>
+ <ul class="rv" id="rv"></ul>
+ <div class="row"><button class="btn pri" data-a="close">أغلق</button></div>
+</dialog>
+
+<script src="js/game.js"></script>
+</body>
+</html>
